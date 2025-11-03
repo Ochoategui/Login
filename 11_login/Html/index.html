@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Bootstrap/css/bootstrap.min.css">
+    <script type="text/javascript" src="../js/funciones.js"></script>
+    <title>Login y Catálogo</title>
+</head>
+<body class="bg-info">
+
+    <div class="d-flex align-items-center justify-content-center vh-100">
+        <div class="card shadow p-4" style="width: 22rem;">
+            <h3 class="text-center mb-3">Inicio de Sesión</h3>
+            <form id="LoginForm">
+                <div class="mb-3">
+                    <label for="Usuario" class="form-label">Usuario</label>
+                    <input type="text" id="usuario" class="form-control" placeholder="Introduce tu nombre de usuario" required>
+                </div>
+                <div class="mb-3">
+                    <label for="clave" class="form-label">Contraseña</label>
+                    <input type="password" id="clave" class="form-control" placeholder="Introduce tu Contraseña" required>
+                </div>
+                <button type="button" onclick="mostrarDatos()" class="btn btn-primary w-100">Ingresar</button>
+            </form>
+            <p id="mensaje" class="text-center mt-3 text-danger"></p>
+        </div>
+    </div>
+
+    <section id="catalogo" class="contenido container mt-5">
+        <h2 class="text-center mb-4">Catálogo</h2>
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox1.png" class="card-img-top" alt="Producto 1">
+                    <div class="card-body text-center">
+                        <p class="card-text">Xbox series X</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox2.png" class="card-img-top" alt="Producto 2">
+                    <div class="card-body text-center">
+                        <p class="card-text">Xbox series s carbon</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox3.png" class="card-img-top" alt="Producto 3">
+                    <div class="card-body text-center">
+                        <p class="card-text">Xbox series x digital</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox2.png" class="card-img-top " alt="Producto 4">
+                    <div class="card-body text-center">
+                        <p class="card-text">Xbox series s carbon</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox5.png" class="card-img-top" alt="Producto 5">
+                    <div class="card-body text-center">
+                        <p class="card-text">Xbox one s Digital</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox6.png" class="card-img-top" alt="Producto 6">
+                    <div class="card-body text-center">
+                        <p class="card-text">Xbox clasico</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox8.png" class="card-img-top" alt="Producto 6">
+                    <div class="card-body text-center">
+                        <p class="card-text">Xbox 360 slim e</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox8.png" class="card-img-top" alt="Producto 6">
+                    <div class="card-body text-center">
+                        <p class="card-text">Xbox 360 slim e</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="../imagenes/xbox2.png" class="card-img-top" alt="Producto 6">
+                    <div class="card-body text-center">
+                        <p class="card-text">xbox series s Carbon</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    <section id="factura" class="container my-5 bg-light p-4 rounded">
+        <h2 class="text-center mb-4">Factura</h2>
+
+        <div id="conceptosContainer">
+            <div class="row g-2 mb-3 align-items-center concepto-row" data-index="1">
+                <div class="col-1 text-danger fs-5 d-flex justify-content-center">
+                    <span class="remove-concept" style="cursor: pointer;">&times;</span>
+                </div>
+                <div class="col-2"><label class="form-label">Cantidad:</label><input type="number" class="form-control concept-cantidad" value="1"></div>
+                <div class="col-4"><label class="form-label">Descripción:</label><input type="text" class="form-control" value="Producto A"></div>
+                <div class="col-2"><label class="form-label">Valor Unitario:</label><input type="number" class="form-control concept-valor" value="100.00"></div>
+                <div class="col-3"><label class="form-label">Importe:</label><input type="text" class="form-control concept-importe" value="100.00" readonly></div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <button type="button" class="btn btn-sm btn-success text-white" id="agregarConceptoBtn">Agregar Concepto</button>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+            <div class="col-md-4 p-3 border rounded bg-white">
+                <div class="row mb-2">
+                    <div class="col-6 text-end"><strong>Subtotal:</strong></div>
+                    <div class="col-6"><input type="text" class="form-control text-end" id="subtotalDisplay" value="0.00" readonly></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-6 text-end"><strong>IVA:</strong></div>
+                    <div class="col-6"><input type="text" class="form-control text-end" id="ivaDisplay" value="0.00" readonly></div>
+                </div>
+                <div class="row">
+                    <div class="col-6 text-end"><strong>Total:</strong></div>
+                    <div class="col-6"><input type="text" class="form-control text-end" id="totalDisplay" value="0.00" readonly></div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+</body>
+</html>
